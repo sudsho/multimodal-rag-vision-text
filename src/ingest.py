@@ -73,3 +73,14 @@ def ingest_pdf(path: Path, out_dir: Path) -> tuple[list[TextChunk], list[ImageRe
             )
     pdf.close()
     return chunks, images
+
+
+def ingest_image(path: Path, caption: str | None = None) -> ImageRegion:
+    """treat a standalone png/jpg as a single-region 'document'."""
+    return ImageRegion(
+        doc_id=_doc_id(path),
+        page=0,
+        region_id=f"{_doc_id(path)}-img",
+        image_path=path,
+        caption=caption,
+    )
