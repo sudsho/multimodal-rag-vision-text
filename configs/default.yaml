@@ -1,0 +1,26 @@
+# default runtime config. env vars (MMRAG_*) override these.
+
+paths:
+  data_dir: data
+  index_dir: data/index
+  cache_dir: .cache
+
+text_encoder:
+  model: sentence-transformers/all-MiniLM-L6-v2
+  dim: 384
+
+clip:
+  model: ViT-B-32
+  pretrained: laion2b_s34b_b79k
+  dim: 512
+
+vlm:
+  model: llava-hf/llava-1.5-7b-hf
+  max_new_tokens: 256
+
+retrieval:
+  top_k_text: 6
+  top_k_image: 4
+  rrf_k: 60
+
+device: cpu
