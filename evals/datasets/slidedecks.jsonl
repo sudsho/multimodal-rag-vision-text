@@ -1,0 +1,8 @@
+{"question": "Which slide shows quarterly revenue?", "expected_doc": "investor-deck-q3-9a1b2c3d4e", "expected_pages": [4], "expected_substring": "revenue"}
+{"question": "What was the headline operating margin?", "expected_doc": "investor-deck-q3-9a1b2c3d4e", "expected_pages": [4, 5], "expected_substring": "margin"}
+{"question": "Show me the org chart slide.", "expected_doc": "investor-deck-q3-9a1b2c3d4e", "expected_pages": [12]}
+{"question": "What is the customer acquisition cost trend?", "expected_doc": "investor-deck-q3-9a1b2c3d4e", "expected_pages": [7, 8], "expected_substring": "CAC"}
+{"question": "Which slide lists the engineering hiring plan?", "expected_doc": "investor-deck-q3-9a1b2c3d4e", "expected_pages": [15]}
+{"question": "How many regional offices do we have?", "expected_doc": "investor-deck-q3-9a1b2c3d4e", "expected_pages": [3]}
+{"question": "What is the gross retention rate slide?", "expected_doc": "investor-deck-q3-9a1b2c3d4e", "expected_pages": [9], "expected_substring": "retention"}
+{"question": "Find the slide that summarizes the product roadmap.", "expected_doc": "investor-deck-q3-9a1b2c3d4e", "expected_pages": [11]}

@@ -1,0 +1,6 @@
+{"question": "What error message appears on the login screen screenshot?", "expected_doc": "ui-screens-aa11bb22cc", "expected_pages": [0], "expected_substring": "invalid"}
+{"question": "Where is the settings icon in the dashboard?", "expected_doc": "ui-screens-aa11bb22cc", "expected_pages": [2]}
+{"question": "What is shown in the empty-state illustration?", "expected_doc": "ui-screens-aa11bb22cc", "expected_pages": [3]}
+{"question": "Which screen has the export button?", "expected_doc": "ui-screens-aa11bb22cc", "expected_pages": [4], "expected_substring": "export"}
+{"question": "What does the upload progress modal look like?", "expected_doc": "ui-screens-aa11bb22cc", "expected_pages": [5]}
+{"question": "Show me the screen with the search bar at the top.", "expected_doc": "ui-screens-aa11bb22cc", "expected_pages": [1]}

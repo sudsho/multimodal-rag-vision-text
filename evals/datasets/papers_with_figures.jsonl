@@ -1,0 +1,8 @@
+{"question": "What is reported in figure 3?", "expected_doc": "paper-attention-12ab34cd56", "expected_pages": [4], "expected_substring": "figure 3"}
+{"question": "Which table summarizes the BLEU scores on WMT'14?", "expected_doc": "paper-attention-12ab34cd56", "expected_pages": [8], "expected_substring": "BLEU"}
+{"question": "What dropout rate did the base model use?", "expected_doc": "paper-attention-12ab34cd56", "expected_pages": [5, 6], "expected_substring": "0.1"}
+{"question": "Show me the encoder-decoder architecture diagram.", "expected_doc": "paper-attention-12ab34cd56", "expected_pages": [3]}
+{"question": "What hardware was used for training?", "expected_doc": "paper-attention-12ab34cd56", "expected_pages": [7], "expected_substring": "GPU"}
+{"question": "What learning rate schedule did they apply?", "expected_doc": "paper-attention-12ab34cd56", "expected_pages": [5], "expected_substring": "warmup"}
+{"question": "Which figure shows attention head visualizations?", "expected_doc": "paper-attention-12ab34cd56", "expected_pages": [10, 11]}
+{"question": "What is the conclusion about long-range dependencies?", "expected_doc": "paper-attention-12ab34cd56", "expected_pages": [12]}
