@@ -65,6 +65,7 @@ class HybridRetriever:
         items: list[RetrievedItem] = []
         for score, meta in merged:
             kind = meta.get("kind", "text")
+            ip = meta.get("image_path")
             items.append(
                 RetrievedItem(
                     kind=kind,
@@ -72,7 +73,7 @@ class HybridRetriever:
                     page=int(meta.get("page", 0)),
                     score=score,
                     text=meta.get("text"),
-                    image_path=Path(meta["image_path"]) if meta.get("image_path") else None,
+                    image_path=Path(ip) if ip else None,
                     metadata=meta,
                 )
             )
