@@ -23,13 +23,16 @@ def _chunk_text(s: str, max_chars: int = 800, overlap: int = 100) -> list[str]:
     s = _WS.sub(" ", s).strip()
     if not s:
         return []
+    if overlap >= max_chars:
+        # would loop forever otherwise
+        overlap = max_chars // 4
     out, i = [], 0
     while i < len(s):
         j = min(len(s), i + max_chars)
         out.append(s[i:j])
         if j == len(s):
             break
-        i = j - overlap
+        i = max(j - overlap, i + 1)
     return out
 
 
