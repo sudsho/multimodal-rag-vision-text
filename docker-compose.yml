@@ -1,0 +1,30 @@
+version: "3.9"
+
+services:
+  api:
+    build: .
+    image: multimodal-rag-vision-text:latest
+    container_name: mmrag-api
+    ports:
+      - "8000:8000"
+    environment:
+      - MMRAG_DEVICE=cpu
+      - MMRAG_DATA_DIR=/data
+      - MMRAG_INDEX_DIR=/data/index
+      - MMRAG_CACHE_DIR=/data/.cache
+    volumes:
+      - mmrag-data:/data
+
+  ui:
+    image: multimodal-rag-vision-text:latest
+    container_name: mmrag-ui
+    command: streamlit run streamlit_app.py --server.address 0.0.0.0 --server.port 8501
+    ports:
+      - "8501:8501"
+    environment:
+      - MMRAG_API=http://api:8000
+    depends_on:
+      - api
+
+volumes:
+  mmrag-data:
