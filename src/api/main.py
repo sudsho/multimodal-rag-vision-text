@@ -45,7 +45,13 @@ def _get_retriever() -> HybridRetriever:
 
 @app.get("/health")
 def health() -> dict:
-    return {"ok": True}
+    indexed = (cfg.index_dir / "text" / "header.json").exists()
+    return {
+        "ok": True,
+        "version": "0.1.0",
+        "device": cfg.device,
+        "index_ready": indexed,
+    }
 
 
 @app.post("/search", response_model=SearchResponse)
