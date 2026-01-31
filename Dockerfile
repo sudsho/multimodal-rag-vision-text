@@ -6,7 +6,7 @@ ENV PYTHONUNBUFFERED=1 \
 
 # system deps for pymupdf and faiss
 RUN apt-get update && apt-get install -y --no-install-recommends \
-        build-essential libgl1 libglib2.0-0 \
+        build-essential libgl1 libglib2.0-0 libgomp1 \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
