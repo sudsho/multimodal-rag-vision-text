@@ -1,0 +1,26 @@
+# production overrides. expects MMRAG_DEVICE=cuda and a real index volume.
+
+paths:
+  data_dir: /data
+  index_dir: /data/index
+  cache_dir: /data/.cache
+
+text_encoder:
+  model: sentence-transformers/all-mpnet-base-v2
+  dim: 768
+
+clip:
+  model: ViT-L-14
+  pretrained: laion2b_s32b_b82k
+  dim: 768
+
+vlm:
+  model: llava-hf/llava-1.5-7b-hf
+  max_new_tokens: 384
+
+retrieval:
+  top_k_text: 10
+  top_k_image: 8
+  rrf_k: 60
+
+device: cuda
