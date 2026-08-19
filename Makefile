@@ -1,7 +1,10 @@
-.PHONY: install test lint serve ui index evals docker clean
+.PHONY: install smoke test lint serve ui index evals docker clean
 
 install:
 	pip install -r requirements.txt
+
+smoke:
+	python scripts/smoke.py
 
 test:
 	pytest -q

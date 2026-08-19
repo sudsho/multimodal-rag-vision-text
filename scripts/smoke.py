@@ -9,7 +9,7 @@ Runs with no downloads and no GPU:
 
 Exit code is non-zero if any assertion fails.
 
-    python smoke.py
+    python scripts/smoke.py
 """
 from __future__ import annotations
 
@@ -22,7 +22,7 @@ os.environ.setdefault("MMRAG_TEXT_BACKEND", "hash")
 os.environ.setdefault("MMRAG_CLIP_BACKEND", "tiny")
 os.environ.setdefault("MMRAG_DEVICE", "cpu")
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from src import synth  # noqa: E402

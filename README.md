@@ -57,7 +57,7 @@ faiss is absent), and verifies text->image retrieval, image->text retrieval, and
 grounded extractive answer that cites the figure.
 
 ```bash
-python smoke.py
+make smoke   # or: python scripts/smoke.py
 ```
 
 real output:
@@ -120,7 +120,7 @@ MMRAG_VLM_BACKEND=extractive|llava     # default extractive on CPU, llava on GPU
 ```
 
 `auto` uses the real model when the library is installed and can load offline, otherwise
-it quietly falls back. `smoke.py` pins the zero-download backends for determinism.
+it quietly falls back. `scripts/smoke.py` pins the zero-download backends for determinism.
 
 ## stack
 
