@@ -45,7 +45,82 @@ three retrieval modes are fused with reciprocal rank fusion:
 3. **text-image** when the user pastes an image with their question
 
 an LLaVA-style VLM (`llava-hf/llava-1.5-7b-hf`) generates the final answer, looking at
-the top fused passages and up to four retrieved figures.
+the top fused passages and up to four retrieved figures. LLaVA needs a GPU; on CPU the
+stack falls back to a grounded **extractive** answer (it returns the top retrieved
+caption/passage verbatim with the image it cites). See "quick start (runs offline)".
+
+## quick start (runs offline)
+
+No GPU, no downloads, no API keys. The smoke generates a tiny synthetic image corpus
+(coloured-shape PNGs + captions), builds the FAISS multi-index (numpy fallback when
+faiss is absent), and verifies text->image retrieval, image->text retrieval, and a
+grounded extractive answer that cites the figure.
+
+```bash
+python smoke.py
+```
+
+real output:
+
+```
+== 1. generate synthetic corpus ==
+   red_triangle.png       -> a red triangle centered on a white background
+   green_circle.png       -> a green circle centered on a white background
+   blue_square.png        -> a blue square centered on a white background
+   yellow_star.png        -> a yellow star centered on a white background
+   purple_pentagon.png    -> a purple pentagon centered on a white background
+   orange_circle.png      -> a orange circle centered on a white background
+
+== 2. build multi-index ==
+   text/caption index : 6 rows (backend=numpy)
+   clip image index   : 6 rows (backend=numpy)
+
+== 3. text -> image query ==
+   query   : 'a purple pentagon'
+   top image hit : purple_pentagon.png
+   query   : 'a blue square'
+   top image hit : blue_square.png
+
+== 4. image -> text query ==
+   probe image : red_triangle.png
+   matched caption : 'a red triangle centered on a white background'
+
+== 5. grounded extractive answer ==
+   answer      : a red triangle centered on a white background [red_triangle-8780010d67 p0] (see figure: red_triangle.png)
+   cited image : red_triangle.png
+
+== result ==
+   OK: text->image, image->text, and grounded citation all verified offline
+```
+
+tests (also offline, same fallbacks):
+
+```bash
+python -m pytest -q
+# 27 passed in 0.74s
+```
+
+### what runs on CPU vs what needs a GPU
+
+| part | offline smoke (CPU, verified) | production |
+| --- | --- | --- |
+| text encoder | deterministic hashing bag-of-words | `sentence-transformers/all-MiniLM-L6-v2` |
+| CLIP (image+text) | tiny colour/shape encoder in a shared space | `open_clip` ViT-B-32 (`laion2b_s34b_b79k`, ~600MB) |
+| vector store | numpy brute-force inner product | FAISS `IndexFlatIP` |
+| answer | grounded **extractive** (top caption + cited image) | `llava-1.5-7b-hf` generation (**needs a GPU**) |
+
+The offline path is deterministic and needs zero network/weights, so the retrieval and
+grounding logic can be exercised anywhere. The generative headline (fluent LLaVA answers
+over real PDFs) still needs a GPU and the model weights. Backend selection is via env:
+
+```bash
+MMRAG_TEXT_BACKEND=auto|st|hash        # auto tries sentence-transformers, falls back to hash
+MMRAG_CLIP_BACKEND=auto|open_clip|tiny # auto tries open_clip ViT-B-32, falls back to tiny
+MMRAG_VLM_BACKEND=extractive|llava     # default extractive on CPU, llava on GPU
+```
+
+`auto` uses the real model when the library is installed and can load offline, otherwise
+it quietly falls back. `smoke.py` pins the zero-download backends for determinism.
 
 ## stack
 
@@ -57,7 +132,7 @@ the top fused passages and up to four retrieved figures.
 - pypdf + pymupdf for ingest
 - langchain 0.3 for the optional query-rewriter
 
-## quickstart
+## full stack (real models, downloads + GPU for generation)
 
 ```bash
 pip install -r requirements.txt

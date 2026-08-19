@@ -15,5 +15,11 @@ __pycache__/
 *.pth
 data/raw/
 data/processed/
+data/synth/
+data/index/
+data/.cache/
+.cache/
+.pytest_cache/
+.ruff_cache/
 mlruns/
 wandb/

@@ -1,6 +1,7 @@
 """FastAPI gateway. /ask, /search, /upload."""
 from __future__ import annotations
 
+import os
 import shutil
 import time
 from pathlib import Path
@@ -13,7 +14,7 @@ from ..embed import ClipEncoder, TextEncoder
 from ..pipeline import build_index
 from ..retrieve import HybridRetriever
 from ..store import MultiIndexStore
-from ..vlm import LlavaVLM
+from ..vlm import ExtractiveVLM, LlavaVLM
 from .schemas import (
     AskRequest,
     AskResponse,
@@ -28,7 +29,10 @@ app = FastAPI(title="multimodal-rag-vision-text", version="0.1.0")
 cfg = load_config()
 text_enc = TextEncoder(cfg)
 clip_enc = ClipEncoder(cfg)
-vlm = LlavaVLM(cfg)
+# LLaVA needs a GPU. Default to the extractive CPU answerer; opt into LLaVA with
+# MMRAG_VLM_BACKEND=llava on a GPU box.
+_vlm_backend = os.getenv("MMRAG_VLM_BACKEND", "extractive" if cfg.device == "cpu" else "llava")
+vlm = LlavaVLM(cfg) if _vlm_backend == "llava" else ExtractiveVLM(cfg)
 _store: MultiIndexStore | None = None
 _retriever: HybridRetriever | None = None
 

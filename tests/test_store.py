@@ -1,9 +1,6 @@
 import numpy as np
-import pytest
 
-faiss = pytest.importorskip("faiss")
-
-from src.store import FaissIndex, MultiIndexStore  # noqa: E402
+from src.store import FaissIndex, MultiIndexStore  # works on faiss or numpy backend
 
 
 def test_faiss_index_add_and_search(tmp_path):

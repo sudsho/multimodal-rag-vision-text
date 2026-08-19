@@ -16,6 +16,37 @@ class VLMResponse:
     completion_tokens: int = 0
 
 
+class ExtractiveVLM:
+    """CPU replacement for LLaVA. No generation: it returns the top grounded
+    context passage verbatim plus the images it was given. Same .answer()
+    surface as LlavaVLM so the API can swap it in when there is no GPU."""
+
+    def __init__(self, cfg: Config):
+        self.cfg = cfg
+
+    def answer(
+        self,
+        question: str,
+        context: str,
+        images: Optional[list[Path]] = None,
+        max_new_tokens: int = 256,
+    ) -> VLMResponse:
+        images = images or []
+        # context is "\n---\n".join of "[doc p] text"; take the first passage
+        first = next((ln for ln in context.split("\n---\n") if ln.strip()), "").strip()
+        if not first or first.startswith("(no textual context"):
+            text = "not in the documents"
+        else:
+            cite = f" (see figure: {images[0].name})" if images else ""
+            text = f"{first}{cite}"
+        return VLMResponse(
+            text=text,
+            used_images=[str(p) for p in images],
+            prompt_tokens=len(context.split()),
+            completion_tokens=len(text.split()),
+        )
+
+
 class LlavaVLM:
     """wraps an LLaVA-style processor + model. lazy load to keep startup snappy."""
 
